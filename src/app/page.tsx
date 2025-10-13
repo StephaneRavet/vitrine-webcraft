@@ -1,103 +1,150 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React, { useState } from "react";
+import Link from "next/link";
+import { Menu, X } from "lucide-react";
+
+export default function HomePage() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main
+      className="min-h-screen flex flex-col bg-white text-gray-900 
+                         dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300"
+    >
+      {/* Header */}
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      <header
+        className="flex justify-between items-center p-6 shadow-md
+                                               bg-white/80 dark:bg-gray-800/80 backdrop-blur-md
+                                               sticky top-0 z-50"
+      >
+        <div className="text-2x1 fond-bold text-blue-600 dark:text-blue-400">
+          WebCraft Learning
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+
+        {/* Desktop menu */}
+
+        <nav className="hidden md:flex space-x-6">
+          <Link href="/" className="hover:text-blue-500 font-medium">
+            Accueil
+          </Link>
+          <Link href="/formations" className="hover:text-blue-500 font-medium">
+            Formations
+          </Link>
+          <Link href="/contact" className="hover:text-blue-500 font-medium">
+            Contact
+          </Link>
+        </nav>
+
+        {/* Mobile menu button */}
+
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="md:hidden text-gray-700 dark:text-gray-200 focus:outline-none"
+          area-label="Menu"
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+          {menuOpen ? <X size={28} /> : <Menu size={28} />}
+        </button>
+      </header>
+
+      {/* Mobile Dropdown Menu */}
+
+      {menuOpen && (
+        <nav className="md:hidden bg-white dark:bg-gray-800 shadow-md border-t dark:border-gray-700">
+          <ul className="flex flex-col text-center py-4 space-y-4">
+            <li>
+              <Link href="/" onClick={() => setMenuOpen(false)}>
+                Accueil
+              </Link>
+            </li>
+            <li>
+              <Link href="/formations" onClick={() => setMenuOpen(false)}>
+                Formations
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact" onClick={() => setMenuOpen(false)}>
+                Contact
+              </Link>
+            </li>
+          </ul>
+        </nav>
+      )}
+
+      {/* Hero Section */}
+
+      <section
+        className="flex flex-col items-center justify-center text-center
+                    py-24 px-4 bg-gradient-to-b from-blue-50 to-white dark:from-gray-800
+                    dark:to-gray-900"
+      >
+        <h1 className="text-4x1 md:text-5x1 font-extrabold mb-6  text-gray-800 dark:text-gray-100">
+          Formez-vous aux technologies Web
+        </h1>
+        <Link
+          href="/formations"
+          className="px-6 py-3 bg-blue-600 text-white rounded-xl text-lg font-medium hover:bg-blue-700 dark:bg-blue-500
+                     dark:hover:bg-blue-600 transition"
         >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+          Voir nos formations
+        </Link>
+      </section>
+
+      {/* Section Formations*/}
+      <section className="py-16 px-6 bg-gray-50 dark:bg-gray-800">
+        <h2 className="text-3x1 font-semibold text-center mb-10 text-gray-800 dark:text-gray-100">
+          Nos Formations
+        </h2>
+        <div
+          className="grid grid-cols-1 md:grid-cols-3 gap-8
+                                                                                           max-w-6x1 mx-auto"
         >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+          {[
+            {
+              title: "React",
+              description:
+                "Apprenez à créer des interfaces moderne et dynamiques.",
+            },
+
+            {
+              title: "Next.js",
+              description:
+                "Développez des applications web performances et SEO-friendly.",
+            },
+
+            {
+              title: "TypeScript",
+              description:
+                "Maitrisez le typage statiques pour des projets robustes.",
+            },
+          ].map((formation) => (
+            <div
+              key={formation.title}
+              className="bg-white dark:bg-gray-700  shadow-md rounded 2x1 p-6 hover:shadow-lg transition"
+            >
+              <h3 className="text-2x1 font-bold mb-4 text-blue-600 dark:text-blue-400">
+                {formation.title}
+              </h3>
+              <p className="text-gray-600 dark:text-gray-300 mb-4">
+                {formation.description}
+              </p>
+              <Link
+                href={`/formation/$ {formation.title.toLowerCase()}`}
+                className="text-blue-600 dark:text-blue-400 hover:underline font-medium"
+              >
+                En savoir plus &rarr;
+              </Link>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
+
+      <footer className="mt-auto py-6 text-center text-gray-500 dark:text-gray-400 border-t dark:border-gray-700">
+        &reg; WebCraft Learning 2025
       </footer>
-    </div>
+    </main>
   );
 }
