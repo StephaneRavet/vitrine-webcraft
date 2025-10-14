@@ -12,7 +12,7 @@ export default function RootLayout({
 
 }) {
     return(
-        <html lang='fr'>
+        <html lang='fr' className='dark'>
             <body>{children}</body>
         </html>
     );
