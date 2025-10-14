@@ -1,19 +1,18 @@
-import './globals.css';
+import "./globals.css";
 
 export const metadata = {
-    title: 'WebCraft Learning',
-    description: 'Formations web modernes avec Next.js',
+  title: "WebCraft Learning",
+  description: "Formations web modernes avec Next.js",
 };
 
 export default function RootLayout({
-    children,
+  children,
 }: {
-    children: React.ReactNode;
-
+  children: React.ReactNode;
 }) {
-    return(
-        <html lang='fr' className='dark'>
-            <body>{children}</body>
-        </html>
-    );
+  return (
+    <html lang="fr" className="dark">
+      <body>{children}</body>
+    </html>
+  );
 }

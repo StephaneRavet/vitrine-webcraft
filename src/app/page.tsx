@@ -1,76 +1,17 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import Footer from "./footer";
+import Header from "./header";
 
 export default function HomePage() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
     <main
       className="min-h-screen flex flex-col bg-white text-gray-900 
                          dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300"
     >
-      {/* Header */}
-
-      <header
-        className="flex justify-between items-center p-6 shadow-md
-                                               bg-white/80 dark:bg-gray-800/80 backdrop-blur-md
-                                               sticky top-0 z-50"
-      >
-        <div className="text-2x1 fond-bold text-blue-600 dark:text-blue-400">
-          WebCraft Learning
-        </div>
-
-        {/* Desktop menu */}
-
-        <nav className="hidden md:flex space-x-6">
-          <Link href="/" className="hover:text-blue-500 font-medium">
-            Accueil
-          </Link>
-          <Link href="/formations" className="hover:text-blue-500 font-medium">
-            Formations
-          </Link>
-          <Link href="/contact" className="hover:text-blue-500 font-medium">
-            Contact
-          </Link>
-        </nav>
-
-        {/* Mobile menu button */}
-
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden text-gray-700 dark:text-gray-200 focus:outline-none"
-          area-label="Menu"
-        >
-          {menuOpen ? <X size={28} /> : <Menu size={28} />}
-        </button>
-      </header>
-
-      {/* Mobile Dropdown Menu */}
-
-      {menuOpen && (
-        <nav className="md:hidden bg-white dark:bg-gray-800 shadow-md border-t dark:border-gray-700">
-          <ul className="flex flex-col text-center py-4 space-y-4">
-            <li>
-              <Link href="/" onClick={() => setMenuOpen(false)}>
-                Accueil
-              </Link>
-            </li>
-            <li>
-              <Link href="/formations" onClick={() => setMenuOpen(false)}>
-                Formations
-              </Link>
-            </li>
-            <li>
-              <Link href="/contact" onClick={() => setMenuOpen(false)}>
-                Contact
-              </Link>
-            </li>
-          </ul>
-        </nav>
-      )}
+      <Header />
 
       {/* Hero Section */}
 
@@ -140,11 +81,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Footer */}
-
-      <footer className="mt-auto py-6 text-center text-gray-500 dark:text-gray-400 border-t dark:border-gray-700">
-        &reg; WebCraft Learning 2025
-      </footer>
+      <Footer />
     </main>
   );
 }
