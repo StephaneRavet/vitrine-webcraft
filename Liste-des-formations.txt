@@ -1,0 +1,19 @@
+﻿
+ React.js (description courte)
+
+ TypeScript (description courte)
+     
+ Next.js - fondamentaux (description courte)
+
+ Next.js - formation avancée (description courte)
+
+ MySql (description courte)
+
+ Tests TDD (description courte)
+
+ Sécurité des applications web (description   courte)
+
+ 
+  
+
+

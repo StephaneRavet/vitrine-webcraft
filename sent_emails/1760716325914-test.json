@@ -1,0 +1,8 @@
+{
+  "from": "Test User <test@example.com>",
+  "to": "you@example.com",
+  "subject": "Test message",
+  "text": "Ceci est un e-mail de test.\nLigne 2",
+  "html": "<p>Ceci est un e-mail de test.</p><p>Ligne 2</p>",
+  "receivedAt": "2025-10-17T15:52:05.913Z"
+}

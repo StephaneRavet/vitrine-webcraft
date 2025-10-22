@@ -19,15 +19,22 @@ export default function ContactPage() {
     setFormData({ ...formData, [name]: value });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // here you can add form handlers
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // here you can add form handlers
-    alert("Message envoyé !");
-    setFormData({
-      nom: "",
-      email: "",
-      message: "",
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData),
     });
+
+    if (res.ok) {
+      alert("Message envoyé !");
+      setFormData({ nom: "", email: "", message: "" });
+    } else {
+      alert("Erreur lors de l'envoi !");
+    }
   };
 
   return (
@@ -43,7 +50,6 @@ export default function ContactPage() {
           <h1 className="text-3x1 font-bold mb-6 text-center text-blue-600 dark:text-blue-400">
             CONTACTEZ-NOUS
           </h1>
-
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label htmlFor="nom" className="block text-sm font-medium mb-1">
@@ -90,7 +96,6 @@ export default function ContactPage() {
                 className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
               ></textarea>
             </div>
-
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.97 }}

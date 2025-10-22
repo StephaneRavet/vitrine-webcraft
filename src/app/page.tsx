@@ -46,18 +46,21 @@ export default function HomePage() {
               title: "React",
               description:
                 "Apprenez à créer des interfaces moderne et dynamiques.",
+              link: "/formations/react",
             },
 
             {
               title: "Next.js",
               description:
                 "Développez des applications web performances et SEO-friendly.",
+              link: "/formations/nextjs1",
             },
 
             {
               title: "TypeScript",
               description:
                 "Maitrisez le typage statiques pour des projets robustes.",
+              link: "/formations/typescript",
             },
           ].map((formation) => (
             <div
@@ -71,7 +74,7 @@ export default function HomePage() {
                 {formation.description}
               </p>
               <Link
-                href={`/formation/$ {formation.title.toLowerCase()}`}
+                href={formation.link}
                 className="text-blue-600 dark:text-blue-400 hover:underline font-medium"
               >
                 En savoir plus &rarr;
